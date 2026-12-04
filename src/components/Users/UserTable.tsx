@@ -7,28 +7,71 @@ interface UserTableProps {
 
 export default function UserTable({ users }: UserTableProps) {
     if (users.length === 0) {
-        return <Text fontSize='0.875rem' color='fg.muted' py='2rem' textAlign='center'>No users found.</Text>
+        return (
+            <Text fontSize='0.875rem' color='gray.600' py='2rem' textAlign='center'>
+                No users found.
+            </Text>
+        )
     }
 
     return (
-        <Table.ScrollArea borderWidth='1px' borderRadius='sm' bg='bg.panel'>
-            <Table.Root size={{ base: 'sm', md: 'md' }} interactive>
-                <Table.Header bg='bg.subtle'>
-                    <Table.Row>
+        <Table.ScrollArea borderWidth='1px' borderColor='green.200' borderRadius='lg' bg='white'>
+            <Table.Root size={{ base: 'sm', md: 'md' }} interactive bg='white'>
+                <Table.Header bg='green.100'>
+                    <Table.Row bg='green.100' borderBottomWidth='1px' borderColor='green.200'>
                         {USER_FIELDS.map((col) => (
-                            <Table.ColumnHeader key={col.key} whiteSpace='nowrap' fontSize='0.8125rem'>{col.label}</Table.ColumnHeader>
+                            <Table.ColumnHeader
+                                key={col.key}
+                                bg='green.100'
+                                color='green.950'
+                                whiteSpace='nowrap'
+                                fontSize='0.8125rem'
+                                fontWeight='700'
+                            >
+                                {col.label}
+                            </Table.ColumnHeader>
                         ))}
-                        <Table.ColumnHeader whiteSpace='nowrap' fontSize='0.8125rem'>Role</Table.ColumnHeader>
+                        <Table.ColumnHeader
+                            bg='green.100'
+                            color='green.950'
+                            whiteSpace='nowrap'
+                            fontSize='0.8125rem'
+                            fontWeight='700'
+                        >
+                            Role
+                        </Table.ColumnHeader>
                     </Table.Row>
                 </Table.Header>
-                <Table.Body>
+                <Table.Body bg='white'>
                     {users.map((u) => (
-                        <Table.Row key={u.id}>
+                        <Table.Row
+                            key={u.id}
+                            bg='white'
+                            _hover={{ bg: 'green.50' }}
+                            borderBottomWidth='1px'
+                            borderColor='gray.100'
+                        >
                             {USER_FIELDS.map((col) => (
-                                <Table.Cell key={col.key} whiteSpace='nowrap' fontSize='0.875rem'>{u[col.key] || '—'}</Table.Cell>
+                                <Table.Cell
+                                    key={col.key}
+                                    bg='transparent'
+                                    whiteSpace='nowrap'
+                                    fontSize='0.875rem'
+                                    color='gray.900'
+                                >
+                                    {u[col.key] || '—'}
+                                </Table.Cell>
                             ))}
-                            <Table.Cell whiteSpace='nowrap'>
-                                <Badge size='sm' colorPalette={u.is_admin ? 'blue' : 'gray'}>{u.is_admin ? 'Admin' : 'Non-Admin'}</Badge>
+                            <Table.Cell bg='transparent' whiteSpace='nowrap'>
+                                <Badge
+                                    size='sm'
+                                    colorPalette={u.is_admin ? 'green' : 'gray'}
+                                    variant='subtle'
+                                    borderRadius='full'
+                                    px={2.5}
+                                >
+                                    {u.is_admin ? 'Admin' : 'Non-Admin'}
+                                </Badge>
                             </Table.Cell>
                         </Table.Row>
                     ))}
